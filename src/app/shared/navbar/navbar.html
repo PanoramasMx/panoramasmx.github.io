@@ -1,0 +1,70 @@
+<header class="navbar-wrapper">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home" (click)="closeMenu()">
+                <span class="brand-name">RETRO ING</span>
+                <small>by Alberto Castañeda</small>
+            </a>
+
+            <!--BOTON PARA MENU DE CELULAR -->
+            <button class="navbar-toggler" type="button" arial-label="Toggle navigation"
+                [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+                <i class="bi" [class.bi-list]="!menuOpen()" [class.bi-x-lg]="menuOpen()"></i>
+            </button>
+
+            <!-- PARTE DE NAVEGACION -->
+            <div class="collapse navbar-collapse" [class.show]="menuOpen()">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Inicio' : 'Home'}}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Servicios' : 'Services'}}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Proyectos' : 'Projects'}}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Experiencia' : 'Experience'}}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Sobre mí' : 'About me'}}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" (click)="closeMenu()">
+                            {{ languageService.language() === 'es' ? 'Contacto' : 'Contact'}}
+                        </a>
+                    </li>
+
+                    <!-- Pata cambiar de idioma -->
+                    <li class="nav-item ms-lg-3">
+                        <button class="nav-control" type="button" (click)="languageService.toggleLanguage()">
+                            {{ languageService.language() === 'es' ? 'ES' : 'EN'}}
+                        </button>
+                    </li>
+
+                    <!-- PARA CAMBIAR DE TEMA -->
+                    <li class="nav-item ms-lg-2">
+                        <button class="nav-control" type="button" (click)="themeService.toggleTheme()">
+                            <i class="bi" [class.bi-sun]="themeService.theme() === 'dark'"
+                                [class.bi-moon]="themeService.theme() === 'light'"></i>
+                        </button>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+</header>

@@ -1,1 +1,63 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ri-primary: #29014D;
+  --ri-secondary: #ECB6CD;
+
+  --ri-light: #F8F5FA;
+  --ri-dark: #17121E;
+
+  --ri-font-family: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ri-font-family);
+  background-color: var(--ri-light);
+  color: var(--ri-dark);
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+
+[data-bs-theme="dark"] {
+  --ri-primary: #ECB6CD;
+
+  --ri-background: #17121E;
+  --ri-surface: #241B2D;
+  --ri-text: #F8F5FA;
+  --ri-text-muted: #B8AEBF;
+  --ri-border: #3B3045;
+}
+
+[data-bs-theme="light"] {
+  --ri-primary: #29014D;
+
+  --ri-background: #F8F5FA;
+  --ri-surface: #FFFFFF;
+  --ri-text: #17121E;
+  --ri-text-muted: #716A78;
+  --ri-border: #E8E1ED;
+}
+
+body {
+  background-color: var(--ri-background);
+  color: var(--ri-text);
+}

@@ -1,3 +1,4 @@
+
 name: Deploy RETRO ING to GitHub Pages
 
 on:
@@ -19,18 +20,14 @@ jobs:
       pages: write
       id-token: write
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -38,6 +35,13 @@ jobs:
 
       - name: Build Angular
         run: npm run build
+
+      - name: Inspect build output
+        run: |
+          echo "Contenido de dist:"
+          ls -la dist || true
+          echo "Archivos generados:"
+          find dist -maxdepth 4 -type f || true
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v4

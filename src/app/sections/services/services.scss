@@ -1,0 +1,151 @@
+
+:host {
+  display: block;
+}
+
+.services-section {
+  padding: 6rem 0;
+  background-color: var(--ri-surface);
+  color: var(--ri-text);
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--ri-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--ri-text);
+}
+
+.section-description {
+  margin: 0 auto;
+  max-width: 600px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ri-text-muted);
+}
+
+.services-grid {
+  align-items: stretch;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--ri-border);
+  border-radius: 16px;
+  background-color: var(--ri-background);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-7px);
+    border-color: var(--ri-primary);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 1.5rem;
+  border-radius: 14px;
+  background-color: var(--ri-surface);
+  color: var(--ri-primary);
+  font-size: 1.7rem;
+}
+
+.service-title {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ri-text);
+}
+
+.service-description {
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--ri-text-muted);
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.service-tag {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--ri-border);
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ri-primary);
+}
+
+.services-cta {
+  margin-top: 4rem;
+
+  h3 {
+    margin-bottom: 1.3rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ri-text);
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+    border-color: var(--ri-primary);
+    border-radius: 8px;
+    background-color: var(--ri-primary);
+    color: #fff;
+    font-weight: 600;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .services-section {
+    padding: 4rem 0;
+  }
+
+  .section-heading {
+    margin-bottom: 2.5rem;
+  }
+
+  .service-card {
+    padding: 1.5rem;
+  }
+
+  .services-cta {
+    margin-top: 3rem;
+  }
+}

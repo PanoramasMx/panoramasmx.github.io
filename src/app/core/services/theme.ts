@@ -9,7 +9,7 @@ export type Theme = 'light' | 'dark';
 export class ThemeService {
 
   private readonly currentTheme = signal<Theme>(
-    (localStorage.getItem('ri-theme') as Theme) || 'light'
+    (localStorage.getItem('ri-theme') as Theme) || 'dark'
   );
 
   readonly theme = this.currentTheme.asReadonly();
@@ -20,7 +20,7 @@ export class ThemeService {
 
   toggleTheme(): void {
     const newTheme: Theme =
-      this.currentTheme() === 'light' ? 'dark' : 'light';
+      this.currentTheme() === 'dark' ? 'light' : 'dark';
 
     this.currentTheme.set(newTheme);
     this.applyTheme(newTheme);

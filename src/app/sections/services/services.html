@@ -1,1 +1,55 @@
-<p>services works!</p>
+<section id="services" class="services-section">
+    <div class="container">
+        <!-- ENCABEZADO -->
+        <div class="section-heading text-center">
+            <span class="section-eyebrow">
+                {{ content().eyebrow }}
+            </span>
+
+            <h2 class="section-title">
+                {{ content().title }}
+            </h2>
+
+            <p class="section-description">
+                {{ content().description }}
+            </p>
+        </div>
+        <!-- TARJETAS -->
+        <div class="row g-4 services-grind">
+            @for (service of content().services; track service.title){
+            <div class="col-md-6 col-lg-3">
+                <article class="service-card h-100">
+                    <div class="service-icon">
+                        <i class="bi {{ service.icon }}"></i>
+                    </div>
+
+                    <h3 class="service-title">
+                        {{ service.title }}
+                    </h3>
+
+                    <p class="service-description">
+                        {{ service.description }}
+                    </p>
+
+                    <div class="service-tags">
+                        @for (tag of service.tags; track tag) {
+                        <span class="service-tag">
+                            {{ tag }}
+                        </span>
+                        }
+                    </div>
+                </article>
+            </div>
+            }
+        </div>
+
+        <div class="services-cta text-center">
+            <h3>{{ content().cta }}</h3>
+
+            <a href="#contact" class="btn-primary">
+                {{ content().contact }}
+                <i class="bi bi-arrow-up-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
